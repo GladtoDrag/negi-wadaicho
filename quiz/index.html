@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瑠川ねぎ 配信クイズ</title>
+<meta name="description" content="瑠川ねぎさんのYouTube配信で話していたことから出題する、ファンの非公式クイズ。答えのあとに元の配信の場面へ飛べます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2040%22%3E%3Cpath%20d%3D%22M13.5%2023C12.5%2015%2010%208.5%206%202.5%22%20stroke%3D%22%234f9a45%22%20stroke-width%3D%223.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M16%2023C16%2014%2017%207.5%2019.5%201.5%22%20stroke%3D%22%236cb85f%22%20stroke-width%3D%223.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M18.5%2023C20.5%2016%2024.5%2011%2029%207%22%20stroke%3D%22%233f8a37%22%20stroke-width%3D%223.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2221%22%20width%3D%2210%22%20height%3D%2215.5%22%20rx%3D%225%22%20fill%3D%22%23e9f3dc%22%20stroke%3D%22%232e6a33%22%20stroke-width%3D%221%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 配信仲間で出し合うゆるいファンクイズ。答え合わせは丁寧に、出典まで
+   IDEA: ねぎ畑。1問ごとに1区画、正解するとねぎが1本育つ
+   PICTURE: 問題カードの上に横長の畑。種→芽→ねぎ、結果画面で収穫を眺める
+   COLOUR and TYPE: 話題帳と同じねぎの緑と白ねぎの淡緑、土の茶、桃色のアクセント／Zen Maru Gothic＋和文ゴシック
+   LAYOUT: 帯→畑→カード（開始・出題・結果）→このクイズについて。600px未満は選択肢を縦1列に */
+:root{color-scheme:light dark;--bg:light-dark(#fafbf5,#0d1510);--card:light-dark(#fff,#132019);--ink:light-dark(#1a2a1e,#e6eee4);--mute:light-dark(#566659,#9db0a1);--line:light-dark(#dde5d3,#26392b);--g:light-dark(#2e6a33,#8fd193);--g2:light-dark(#e8f2da,#18291d);--acc:light-dark(#c4335f,#ff8fb1);--band:light-dark(#2e6a33,#143019);--bandInk:#f3f8ec;--soil:light-dark(#a07b57,#5d4631);--soil2:light-dark(#7c5c3f,#46341f);--stalk:light-dark(#fbfdf6,#e3ecdc);--ok:light-dark(#2e7d32,#8fd193);--ng:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+h1,h2,.big,.rank{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding-inline:max(5vw,16px)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--band);color:var(--bandInk);padding-block:clamp(24px,4vw,44px) 96px}
+.badge{display:inline-block;margin:0 0 10px;padding:2px 12px;border:1px solid #f3f8ec88;border-radius:99px;font-size:13px}
+h1{margin:0;font-size:clamp(30px,5.4vw,46px);line-height:1.1;text-wrap:balance}
+.lead{max-width:40em;margin:12px 0 0;opacity:.92}
+.nav{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;color:var(--bandInk);font-weight:700}
+</style>
+<header class="top">
+<div class="wrap">
+<p class="badge">ファンによる非公式クイズ</p>
+<h1>瑠川ねぎ 配信クイズ</h1>
+<p class="lead">配信で話していたことから出題します。正解するとねぎが1本育ち、答えのあとには、その話をしている配信の場面へ飛べます。</p>
+<a class="nav" href="../">← 配信話題帳へ</a>
+</div>
+</header>
+
+<style>
+.stage{margin-top:-76px}
+.field{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 14px 0;box-shadow:0 10px 30px #0000000f}
+.field svg{display:block;width:100%;height:auto}
+.field .soil{fill:var(--soil)}
+.field .hole,.field .seed{fill:var(--soil2)}
+.field .cur{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:4 3}
+.field .lf{fill:none;stroke-width:4.2;stroke-linecap:round}
+.field .stalk{fill:var(--stalk);stroke:#9fb592;stroke-width:1}
+.field .wilt{fill:none;stroke:var(--mute);stroke-width:3;stroke-linecap:round}
+.grow{animation:grow .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes grow{from{transform:scaleY(.1);opacity:.3}to{transform:none;opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 30px #0000000f}
+h2{margin:0 0 6px;font-size:clamp(20px,3.6vw,26px);line-height:1.4;text-wrap:balance}
+h2:focus{outline:none}
+.sub{margin:0;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:15px;cursor:pointer}
+.chip small{color:var(--mute);font-size:12px;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--bg)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.85}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:52px;padding:10px 26px;border:0;border-radius:14px;background:var(--g);color:var(--bg);font-size:17px;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--g2);color:var(--g)}
+.best{margin:14px 0 0;color:var(--mute);font-size:14px}
+</style>
+<main class="wrap stage">
+<div class="field" id="field"></div>
+<section class="card" id="card" aria-live="polite"><p class="sub">読み込み中…</p></section>
+</main>
+
+<style>
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-bottom:10px;color:var(--mute);font-size:14px}
+.qhead b{color:var(--ink)}
+.tag{padding:1px 10px;border-radius:8px;background:var(--g2);color:var(--g);font-weight:700}
+.opts{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;height:100%;min-height:58px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);text-align:left;font-size:16px;line-height:1.45;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--g)}
+.opt .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--g2);color:var(--g);font-weight:700;font-size:14px}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.right .n{background:var(--ok);color:var(--card)}
+.opt.wrong{border-color:var(--ng);background:color-mix(in srgb,var(--ng) 10%,var(--card))}
+.opt.wrong .n{background:var(--ng);color:var(--card)}
+.opt.dim{opacity:.55}
+.mark{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
+.fb{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--g2)}
+.fb .res{margin:0 0 4px;font-family:"Zen Maru Gothic",sans-serif;font-size:20px;font-weight:700}
+.fb .res.ok{color:var(--ok)}.fb .res.ng{color:var(--ng)}
+.fb p{margin:0}
+.src{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card);text-decoration:none;border:1px solid var(--line)}
+.src:hover{border-color:var(--acc)}
+.src .tm{grid-row:span 2;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.src .ti{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.src .dt{font-size:13px;color:var(--mute)}
+.next{margin-top:18px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.btn{width:100%}}
+</style>
+
+<style>
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:6px 0 4px}
+.big{font-size:clamp(52px,12vw,80px);line-height:1;color:var(--g);font-weight:700;font-variant-numeric:tabular-nums}
+.big small{font-size:.42em;color:var(--mute)}
+.rank{margin:0;font-size:clamp(22px,4.4vw,30px);font-weight:700}
+.msg{margin:6px 0 18px}
+.copybox{width:100%;margin-top:10px;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.rev{margin-top:22px;border-top:1px solid var(--line)}
+.rev summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.rev ol{list-style:none;margin:0;padding:0}
+.rev li{padding:12px 0;border-top:1px dashed var(--line)}
+.rev .q{font-weight:700;margin:0}
+.rev .ans{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.ox{display:inline-block;min-width:4.2em;margin-right:6px;padding:0 8px;border-radius:6px;font-size:13px;font-weight:700;text-align:center;color:var(--card)}
+.ox.ok{background:var(--ok)}.ox.ng{background:var(--ng)}
+.rev .src{margin-top:8px}
+</style>
+
+<style>
+.about{margin-top:40px;background:var(--g2);padding-block:clamp(26px,4vw,44px)}
+.about h2{font-size:20px}
+.about ul{margin:0 0 12px;padding-left:1.2em;max-width:48em}
+.about li{margin:4px 0}
+.about p{margin:6px 0}
+.upd{color:var(--mute);font-size:13px}
+</style>
+<footer class="about">
+<div class="wrap">
+<h2>このクイズについて</h2>
+<ul>
+<li>瑠川ねぎさんの配信を見ているファンが作った非公式のクイズです。ご本人・関係者とは関係ありません。</li>
+<li>問題は、配信の自動文字起こしをもとにした話題のまとめから作っています。聞き違いがあるかもしれないので、答えの下のリンクから元の配信のその場面を確かめてください。</li>
+<li>住んでいる地域や私生活に関わる話題は出題していません。</li>
+</ul>
+<p>瑠川ねぎさん：<a href="https://www.youtube.com/@negi_musya">YouTubeチャンネル</a> ・ <a href="https://x.com/negi_musya">X（@negi_musya）</a></p>
+<p class="upd">最終更新 2026-12-04</p>
+</div>
+</footer>
+
+<script>
+{
+const Q = [{"c":"配信の歩み","q":"YouTubeで初めて配信した日は？","a":"2023年4月22日","w":["2022年4月1日","2023年10月5日","2024年5月14日"],"e":"「お試しはつはいしん（仮）」が最初の配信。お試しのつもりが、なかなか始まらず慌てるところからのスタートでした。","s":"min7djFcEb4","t":120,"n":"お試しはつはいしん（仮）","d":"2023-04-22","p":1},{"c":"配信の歩み","q":"初配信の自己紹介は、何に見立てて進めた？","a":"企業説明会","w":["入学式","記者会見","卒業式"],"e":"自己紹介スライドを作ってプレゼンし、最後は「企業説明会にお越しいただきありがとうございました」で締めました。","s":"min7djFcEb4","t":1800,"n":"お試しはつはいしん（仮）","d":"2023-04-22"},{"c":"配信の歩み","q":"初配信のスライドで使える絵文字は、エビフライとネギと…あと何だけだった？","a":"かいわれ","w":["たこ焼き","ラッコ","おにぎり"],"e":"スライドに使える絵文字は、この3種類だけだったそうです。","s":"min7djFcEb4","t":540,"n":"お試しはつはいしん（仮）","d":"2023-04-22"},{"c":"配信の歩み","q":"YouTube1周年記念枠の前日、「すぐ終わるかもしれないまぼろしの枠」で何をしていたら急に人が増えた？","a":"翌日に向けた歌の練習","w":["マイクラの建築","部屋の大掃除","参加型の麻雀"],"e":"翌日の記念枠でいきなり歌う前に練習していたら、おすすめに載って初めましての人がいっぱい来ました。","s":"ir-llWNhgH0","t":6120,"n":"めちゃくちゃすぐ終わるかもしれないまぼろしの枠","d":"2024-04-22"},{"c":"配信の歩み","q":"YouTube1周年記念枠で振り返った「2024年の目標」は？","a":"登録者1万人","w":["登録者10万人","毎日配信","フルマラソン完走"],"e":"毎日1人2人増えるのが嬉しかった頃に立てた目標。実は、この直後に達成します。","s":"4XHju6cjYkQ","t":1800,"n":"業者を待っていただけで何故か1日で登録者が3500人増えて困惑している人間の配信【YouTube1周年記念枠】","d":"2024-04-23"},{"c":"配信の歩み","q":"登録者1万人を達成したのは、どのゲームの実況中？","a":"バニーガーデン","w":["マインクラフト","Getting Over It","Supermarket Simulator"],"e":"2024年4月24日、『バニーガーデン』#1の配信中に1万人に到達しました。","s":"Ib1SSJYFH2E","t":15450,"n":"【#1】ランチタイムの作業用BGMにちょうどいい『バニーガーデン』実況（ネタバレ注意）","d":"2024-04-24","p":1},{"c":"配信の歩み","q":"Live2Dのお披露目配信はいつ？","a":"2024年5月14日","w":["2024年4月22日","2024年7月17日","2023年10月5日"],"e":"「なんか動くぞ！Live2Dお披露目初配信」。この日は二次会の配信もありました。","s":"LQfnYl_foLA","t":123,"n":"なんか動くぞ！Live2Dお披露目初配信【イラストレーター/#瑠川ねぎ】","d":"2024-05-14","p":1},{"c":"配信の歩み","q":"Live2Dお披露目配信で発表したお知らせは？","a":"メンバーシップの開始","w":["グッズの発売","新衣装の制作","歌ってみたの公開"],"e":"「これまではFANBOXでやっていた」と話しつつ、YouTubeのメンバーシップを始めました。","s":"LQfnYl_foLA","t":2972,"n":"なんか動くぞ！Live2Dお披露目初配信【イラストレーター/#瑠川ねぎ】","d":"2024-05-14"},{"c":"配信の歩み","q":"お披露目の前日、「明日はこの姿で動く」と予告していたのは？","a":"パーカー姿","w":["浴衣姿","制服姿","スーツ姿"],"e":"前日の雑談で「明日はパーカー姿で動く、盛り上がったらメイド服も」と話していました。","s":"JDnZAcK-P-Q","t":5220,"n":"明日がLive2Dお披露目配信で緊張してる人の雑談","d":"2024-05-13"},{"c":"配信の歩み","q":"登録者2万人を達成したのはいつ？","a":"2024年7月","w":["2024年5月","2024年9月","2024年12月"],"e":"2024年7月17日、“媚び”モードで始めた2万人耐久配信の途中で達成しました。","s":"7FznXC1dda0","t":2027,"n":"【雑談】朝からチャンネル登録者2万人を目指して配信する","d":"2024-07-17"},{"c":"配信の歩み","q":"2024年7月に発表された、初めての受注販売グッズは？","a":"マウスパッドと抱き枕カバー","w":["アクリルスタンドとタペストリー","缶バッジとステッカー","Tシャツとタオル"],"e":"それまでのグッズは、FANBOX特典のクリアカードだけでした。","s":"z6U1TJb62tI","t":3540,"n":"【告知あり】告知あり雑談【告知あり】","d":"2024-07-11"},{"c":"配信の歩み","q":"2024年の冬コミ当日の朝に告知された、オリキャラ・ルカちゃんの大きなお知らせは？","a":"フィギュア化","w":["アニメ化","画集の発売","ボイスドラマ化"],"e":"コトブキヤさんからのフィギュア化。自分のオリキャラのフィギュア化は夢の一つだったそうです。","s":"-OORlfUMILs","t":1890,"n":"【雑談】ついに夢が叶いました！！！！そして、コミケありがとうございました！！！！【雑談】","d":"2024-12-30"},{"c":"配信の歩み","q":"チャンネルで一番多い配信の種類は？","a":"雑談","w":["ゲーム実況","お絵描き","ASMR"],"e":"本人いわく、チャンネルは雑談が一番多いとのこと。","s":"u0dUU3i-H9I","t":4560,"n":"なにかしらの配信が行われるなんかなんか会場（たぶん雑談→Vampire Survivors）","d":"2025-05-06"},{"c":"配信の歩み","q":"Live2Dお披露目の記念日に、前の年に続いてしたことは？","a":"お米を炊く","w":["ケーキを焼く","歌枠をする","24時間配信"],"e":"2025年の1周年に続いて、2026年の記念日にもお米を炊いていました。「記念日は米を炊く日」だそうです。","s":"PTwqk7HqVC8","t":300,"n":"【Live2Dお披露目2周年】今年も記念日なので米を炊いて食べます（米が炊けたら告知）","d":"2026-05-14"},{"c":"ゲーム","q":"人生初のホラーゲームとして遊んだのは？","a":"新幹線 0号","w":["DON'T SCREAM","呪われたデジカメ","8番のりば"],"e":"Chilla's Artの『新幹線 0号』。タイトルは「余裕です」、最後は「全然怖くない」と言いながら2つのエンディングにたどり着きました。","s":"Xw4IKcwE4jE","t":630,"n":"【Chilla's Art】人生初めてのホラーゲーム、余裕です【新幹線 0号/Shinkansen 0】","d":"2024-04-10"},{"c":"ゲーム","q":"「Steamで初めて買おうと思っていたゲーム」は？","a":"Getting Over It（壺おじ）","w":["Detroit: Become Human","スイカゲーム","マインクラフト"],"e":"パソコンを買ったら、最初にやろうと思っていたそうです。","s":"3-H66lXGxrI","t":1980,"n":"音割れ壺おじ【Getting Over It with Bennett Foddy】","d":"2024-05-18"},{"c":"ゲーム","q":"『あつまれ どうぶつの森』の島の名前は？","a":"おつねぎ島","w":["ねぎま島","ねぎねぎ島","るかわ島"],"e":"始まりなのに、終わりの挨拶「おつねぎ」が島の名前になりました。","s":"TRj5H-O9Ndg","t":3750,"n":"【 あつまれどうぶつの森 】深夜にひっそり始まる無人島生活。夜逃げか？【 あつ森/1日目 】","d":"2024-08-04"},{"c":"ゲーム","q":"『Supermarket Simulator』の開店時、パスタにつけた最初の値段は？","a":"1500円","w":["150円","300円","5円"],"e":"高すぎたのですぐ5円に。最後は「スーパー経営の才能はなさそう」という結論に。","s":"ABVlfiuJzj8","t":1170,"n":"会社員やめてイラストレーターやめてスーパーマンになりたかった【Supermarket simulator】","d":"2024-04-27"},{"c":"ゲーム","q":"『Buckshot Roulette』の配信で演じたキャラクターは？","a":"おねぎおばあちゃん","w":["ねぎ探偵","ネギ将軍","ラッコ店長"],"e":"途中で紙とペンを取りに行き、アナログでメモしながら戦う“要介護”のおばあちゃんでした。","s":"pMcK4CuxGHY","t":2280,"n":"【BUCKSHOT ROULETTE】おねぎおばあちゃんの要介護ロシアンルーレット","d":"2024-05-10"},{"c":"ゲーム","q":"『バニーガーデン』で主人公につけた名前は？","a":"ハト君","w":["ネギ君","カモ君","ラッコ君"],"e":"会社をクビになった主人公に“ハト君”と名付けて、物語をスタートしました。","s":"Ib1SSJYFH2E","t":2250,"n":"【#1】ランチタイムの作業用BGMにちょうどいい『バニーガーデン』実況（ネタバレ注意）","d":"2024-04-24"},{"c":"ゲーム","q":"マインクラフトを初めてプレイしたのはいつ？","a":"2023年の7月","w":["小学生の頃","2021年","2024年のお披露目後"],"e":"2023年8月の配信で「初めてやったのは今年の7月」と話していました。","s":"nH-x0_LjWPY","t":720,"n":"【Minecraft #0】いったん世界つくってから考えよう","d":"2023-08-20"},{"c":"ゲーム","q":"マイクラ#1で「みんなが見ている時に取ろう」と隠していたものは？","a":"ダイヤ","w":["エメラルド","金のりんご","エンチャントの本"],"e":"マイクラ#1「家の近くを探検してみる」での一幕です。","s":"V5RqFpdoyJE","t":720,"n":"【Minecraft #1】家の近くを探検してみる","d":"2023-09-01"},{"c":"ゲーム","q":"初配信の2日後に行った参加型配信で遊んだのは？","a":"雀魂（麻雀）","w":["マリオカート8 デラックス","マインクラフト","スプラトゥーン3"],"e":"月曜の昼から参加型の麻雀。雀魂の配信も、人前で打つのも初めてでした。","s":"IRTcwMka7LM","t":480,"n":"自営業なので月曜の昼から麻雀やります（参加型）","d":"2023-04-24","p":1},{"c":"ゲーム","q":"ポケモンで好きなタイプは？","a":"ゴースト","w":["ドラゴン","フェアリー","くさ"],"e":"「キャラデザごっこが好き」という話の流れで出てきました。","s":"aL-ToyyQTA0","t":4920,"n":"きわめて健全な日曜お昼の雑談配信","d":"2024-08-18"},{"c":"ゲーム","q":"ポケモン対戦で初めて育成したポケモンは？","a":"サーナイト","w":["ガブリアス","ゲンガー","ルカリオ"],"e":"メガガルーラとファイアローが強かった頃に対戦を始めたそうです。","s":"7QOZxb4Y2fQ","t":1440,"n":"作業雑談！今日はちょっと短め！","d":"2025-03-31"},{"c":"ゲーム","q":"子どもの頃、初めてこっそり遊んだゲームは？","a":"ちびロボ！","w":["ポケットモンスター","どうぶつの森","星のカービィ"],"e":"Nintendo Switch 2のDirectをみんなで見た同時視聴配信で話していた思い出です。","s":"aftMY_OPLAY","t":4500,"n":"【同時視聴】Nintendo Direct: Nintendo Switch 2 - 2025.4.2　をみんなで見てみよう","d":"2025-04-02"},{"c":"ゲーム","q":"『ContractVille』で遊んだとき、ワールドにつけた名前は？","a":"ルカ建設","w":["ねぎ工務店","瑠川組","ネギネギ土木"],"e":"家の解体や建築でお金を稼ぐゲームを、深夜にまったり遊んだ配信です。","s":"bUJ-K9-P7I8","t":360,"n":"【ContractVille】深夜のまったりチル配信 / 家の解体や建築でお金を稼ごう【コントラクトビル】","d":"2024-06-11"},{"c":"食べ物・お酒","q":"小学校の理科の授業がきっかけで苦手になった食べ物は？","a":"キノコ","w":["ピーマン","納豆","トマト"],"e":"ただし後の配信では「キノコは嫌いなのに美味しくてむかつく」とも話しています。","s":"min7djFcEb4","t":1380,"n":"お試しはつはいしん（仮）","d":"2023-04-22"},{"c":"食べ物・お酒","q":"日本酒を選ぶときのスタイルは？","a":"ラベル買い","w":["産地で選ぶ","店員さんに聞く","毎回同じ銘柄"],"e":"見た目のラベルで選ぶのが好きとのこと。","s":"DjNZ_6YMGnc","t":6660,"n":"新人Vtuberです。登録者25000人達成しそうです。","d":"2024-08-24"},{"c":"食べ物・お酒","q":"好きなちくわの食べ方は？","a":"磯辺揚げ","w":["ちくわきゅうり","おでん","チーズちくわ"],"e":"同じ配信では「挨拶で好きなちくわの食べ方を発表するルール？」という話も。","s":"qi-vrQaCmWk","t":2220,"n":"【雑談】最近のこととか、将来のこととか、未来のこととか、好きなちくわの食べ方とか","d":"2024-07-28"},{"c":"食べ物・お酒","q":"お寿司の好みとして話していたのは？","a":"マグロよりサーモン","w":["サーモンよりマグロ","光り物がいちばん","玉子がいちばん"],"e":"いくらよりとびっこ派でもあります。","s":"QFoAFTlu-FI","t":8010,"n":"【収益化記念】マシュマロ読みつつ晩酌しよう！【圧倒的感謝】","d":"2023-10-05"},{"c":"食べ物・お酒","q":"ミスドで一番好きなドーナツは？","a":"フレンチクルーラー","w":["ポン・デ・リング","エンゼルクリーム","オールドファッション"],"e":"2026年の配信でも「フレンチクルーラー派」と話しています。","s":"bLGNSILn1mI","t":6750,"n":"【神ゲー】身体がVampire Survivorsを求めている【#新人VampireSurvivor】","d":"2025-04-12"},{"c":"食べ物・お酒","q":"焼き鳥で好きなのは？","a":"軟骨とハツ","w":["ねぎまともも","皮とぼんじり","レバーと砂肝"],"e":"タレか塩か、つくねの話もしていました。","s":"3KjncXc_KLA","t":6840,"n":"暑いです。もう外には出ない方がいいです。","d":"2026-07-14"},{"c":"食べ物・お酒","q":"2024年4月に掲げた「今年の目標」は、どのお店に行くこと？","a":"焼肉ライク","w":["いきなり！ステーキ","叙々苑","一蘭"],"e":"『焼肉シミュレーター』の配信で、まだ1人焼肉に行ったことがないという話から。","s":"EjnnFlAgCKo","t":6120,"n":"【焼肉シミュレーター】春だしいったん肉でも食おうよ","d":"2024-04-04"},{"c":"食べ物・お酒","q":"昔、就職したいと思うほど好きだった会社の商品は？","a":"ゼリー","w":["チョコレート","カップ麺","アイス"],"e":"吸えるゼリーは、スプーンを洗わなくていいのがいいところ、とのこと。","s":"WWrVLzuSHLU","t":4320,"n":"【Minecraft #2】ウーパールーパーと出会いたい","d":"2023-11-25"},{"c":"食べ物・お酒","q":"「むくとボロボロになる」から苦手と話していた食べ物は？","a":"ゆで卵","w":["みかん","エビ","枝豆"],"e":"「うまく剥けないから好きじゃない」と別の配信でも話しています。","s":"IL8aJD4aMyw","t":1920,"n":"【雑談】もしも～し、久しぶりじゃない？せっかくだしなんかはなそうよ","d":"2024-07-01"},{"c":"食べ物・お酒","q":"お祭りの屋台で好きなものは？","a":"きゅうりの浅漬け","w":["たこ焼き","りんご飴","焼きそば"],"e":"お祭りの話題で挙げていた好物です。","s":"MrrSzhCZVtw","t":2700,"n":"【 あつまれどうぶつの森 】夏を感じたい。無人島で行われる\"奇祭\"に潜入調査【 あつ森/2日目 】","d":"2024-08-04"},{"c":"食べ物・お酒","q":"好きな和菓子として挙げていたのは？","a":"羊羹","w":["大福","どら焼き","みたらし団子"],"e":"芋羊羹や水羊羹が好き。2026年には、もらった高級羊羹がきっかけで羊羹にはまっていました。","s":"ivrA3378-dg","t":10260,"n":"すみませんいまおきました　久々に雑談","d":"2025-01-24"},{"c":"好きなもの・作品","q":"初めて買った漫画は？","a":"BLEACH","w":["ONE PIECE","NARUTO","銀魂"],"e":"最初に好きになったキャラは山田花太郎だったそうです。","s":"9Kot3Ow3a2g","t":2160,"n":"【昼雑談】配信するつもりなかったけど配信したくなっちゃったので雑談","d":"2024-04-26","p":1},{"c":"好きなもの・作品","q":"初めて読んだ少年漫画は？","a":"ドラゴンボール","w":["SLAM DUNK","ONE PIECE","NARUTO"],"e":"初めて“読んだ”少年漫画と、初めて“買った”漫画は別の作品です。","s":"5-iblpaBj_0","t":3120,"n":"生活リズムを直すために力尽きるまで配信する回","d":"2024-06-17"},{"c":"好きなもの・作品","q":"BLEACHで初めて「なりきり」をしたキャラは？","a":"夜一","w":["朽木ルキア","井上織姫","松本乱菊"],"e":"なりきり文化の思い出を話した配信で出ました。","s":"9Kot3Ow3a2g","t":2340,"n":"【昼雑談】配信するつもりなかったけど配信したくなっちゃったので雑談","d":"2024-04-26"},{"c":"好きなもの・作品","q":"ジョジョで好きなキャラは？","a":"DIO様","w":["空条承太郎","吉良吉影","ジョルノ"],"e":"マイクラ#1の配信で、ジョジョの話になったときの答えです。","s":"V5RqFpdoyJE","t":5580,"n":"【Minecraft #1】家の近くを探検してみる","d":"2023-09-01"},{"c":"好きなもの・作品","q":"ジョジョで一番面白いと思う部は？","a":"7部","w":["3部","4部","5部"],"e":"2023年9月、マイクラをしながらの雑談で話していました。","s":"V5RqFpdoyJE","t":5850,"n":"【Minecraft #1】家の近くを探検してみる","d":"2023-09-01"},{"c":"好きなもの・作品","q":"一番好きな脚本家は？","a":"坂元裕二さん","w":["宮藤官九郎さん","野木亜紀子さん","三谷幸喜さん"],"e":"池袋ウエストゲートパークなど宮藤官九郎さんの作品の話もしたうえで、一番は坂元裕二さんとのこと。","s":"9Kot3Ow3a2g","t":7560,"n":"【昼雑談】配信するつもりなかったけど配信したくなっちゃったので雑談","d":"2024-04-26"},{"c":"好きなもの・作品","q":"「ドラマっていいな」と思ったきっかけの作品は？","a":"カルテット","w":["逃げるは恥だが役に立つ","半沢直樹","花より男子"],"e":"2024年4月の昼雑談で、好きなドラマの話をしていたときの答えです。","s":"9Kot3Ow3a2g","t":7560,"n":"【昼雑談】配信するつもりなかったけど配信したくなっちゃったので雑談","d":"2024-04-26"},{"c":"好きなもの・作品","q":"「憧れの配信者」として挙げたのは？","a":"ラッコ","w":["カピバラ","ハシビロコウ","ペンギン"],"e":"ラッコ水槽のライブカメラはずっと見ていられる、という話から。","s":"ZXU6_DsqTAQ","t":3900,"n":"【昼雑談】ふ～ん、これがユーチューブのライブ配信ってやつですか","d":"2024-04-30"},{"c":"好きなもの・作品","q":"2024年5月、可愛くてはまっていると話した動物は？","a":"ウォンバット","w":["カピバラ","ハリネズミ","フェネック"],"e":"まったりマインクラフトをしながらの雑談で話していました。","s":"nAcSigOq3x0","t":2430,"n":"【 #MINECRAFT 】またーりマインクラフト【 作業用/睡眠導入 】","d":"2024-05-16"},{"c":"好きなもの・作品","q":"いちばん好きな季節は？","a":"秋","w":["春","夏","冬"],"e":"かぼちゃプリンやとうもろこしご飯など、秋の食べ物の話も。","s":"Lc0lC_L3feI","t":2400,"n":"9月20日ってなんだよ","d":"2026-09-20"},{"c":"好きなもの・作品","q":"好きな色としてよく話しているのは？","a":"紫","w":["緑","ピンク","水色"],"e":"同じ配信で「パープル企業で行きます」と宣言したことも。","s":"UjGhUoEi2-A","t":3600,"n":"【深夜雑談】幻の秘密の期間限定のテストの配信（告知なし）（無料）（諸説あり）","d":"2024-05-05"},{"c":"好きなもの・作品","q":"はまっていたと話したバンドは？","a":"凛として時雨","w":["RADWIMPS","BUMP OF CHICKEN","ONE OK ROCK"],"e":"『時をかける少女』がすごく好き、という話と同じ配信で出ました。","s":"SApBNThRoYk","t":5310,"n":"【雑談】恥ずかしいことだらけの人生だけど人生そのものに恥はないんだよね","d":"2024-10-07"},{"c":"好きなもの・作品","q":"設定も含めて好きなポケモンは？","a":"ミミッキュ","w":["ゲンガー","ピカチュウ","イーブイ"],"e":"強いという理由だけでは選びたくない、という話も出ていました。","s":"7QOZxb4Y2fQ","t":3330,"n":"作業雑談！今日はちょっと短め！","d":"2025-03-31"},{"c":"ねぎ語録","q":"「ねぎ」という名前の由来は？","a":"冷蔵庫にあったネギ","w":["好物のねぎま","子どもの頃のあだ名","ペットの名前"],"e":"名前を決めるとき、冷蔵庫にあったネギから付けたそうです。","s":"xsJ2xdrdUcg","t":3600,"n":"宇宙に存在するすべてのみなさま、おはようございます","d":"2024-08-10"},{"c":"ねぎ語録","q":"苗字「瑠川（るかわ）」の付け方は？","a":"響きが好きで、漢字を変えて付けた","w":["占いで決めた","くじ引きで決めた","好きな川の名前から"],"e":"「るかわ」という響きが好きで、漢字を変えて「瑠川」にしたそうです。","s":"xsJ2xdrdUcg","t":3690,"n":"宇宙に存在するすべてのみなさま、おはようございます","d":"2024-08-10"},{"c":"ねぎ語録","q":"ネギネギ帝国の通貨は？","a":"ネギ","w":["お米","どんぐり","ラッコ"],"e":"お絵描き配信の雑談で生まれた架空の国。同じ配信で、クラウドファンディングで再建する話まで出ました。","s":"ye-F0Xq9uns","t":5700,"n":"絵を描きます","d":"2023-09-18"},{"c":"ねぎ語録","q":"冗談から定着した「ネギネギ王国」の方言の語尾は？","a":"〜だっちゅうの","w":["〜なのだ","〜でごわす","〜だべ"],"e":"VTuber準備中の「表情差分を考える」配信で、冗談で言ったのが定着しました。","s":"WdBmZC7BZdY","t":6000,"n":"己の表情差分を考えよう #vtuber準備中","d":"2024-04-05"},{"c":"ねぎ語録","q":"いつの間にか定着した、配信の始まりの挨拶は？","a":"こんねぎ","w":["ねぎねぎ","ねぎっす","ねぎまる"],"e":"2024年4月の『焼肉シミュレーター』配信で、いつの間にか定着したと話していました。","s":"EjnnFlAgCKo","t":2280,"n":"【焼肉シミュレーター】春だしいったん肉でも食おうよ","d":"2024-04-04"},{"c":"ねぎ語録","q":"ファンアートにつけるタグの名前は？","a":"ルカワート","w":["ねぎあーと","ルカねぎ画廊","ねぎ絵日記"],"e":"読みが「ルカワ」なので、バスケ漫画が頭に浮かぶという話も出ていました。","s":"_tUu6dgyrhA","t":4740,"n":"ひと仕事終えたイラストレーターによるとっても自由な雑談配信","d":"2024-11-06"},{"c":"ねぎ語録","q":"防音室を置く“理由”として、冗談で挙げた楽器は？","a":"ホラ貝","w":["バイオリン","ドラム","尺八"],"e":"バイオリン案も出ましたが、最後は「困ったらホラ貝と言ってみて」とリスナーにもすすめていました。","s":"JDnZAcK-P-Q","t":2100,"n":"明日がLive2Dお披露目配信で緊張してる人の雑談","d":"2024-05-13"},{"c":"ねぎ語録","q":"麻雀配信での一言「別れた女にも、捨てた〇〇にも未練はない」。〇〇は？","a":"牌","w":["傘","ネギ","推し"],"e":"参加型の麻雀配信で飛び出した名言（？）です。","s":"IRTcwMka7LM","t":2580,"n":"自営業なので月曜の昼から麻雀やります（参加型）","d":"2023-04-24"},{"c":"ねぎ語録","q":"雑談をしていると、ちょうど終わりたくなる時間は？","a":"90分","w":["30分","60分","120分"],"e":"「90分は講義1コマ」とのこと。","s":"1pTpqgDjHwg","t":5460,"n":"わたしが雑談をしたいと思う時、あなたもまた雑談を聞きたいと思っている可能性がある","d":"2024-05-17"},{"c":"ねぎ語録","q":"2023年10月の収益化記念配信で、今日だけのファンネームになったのは？","a":"養分","w":["肥料","新芽","ネギ坊主"],"e":"その日限りのファンネーム。配信の終わりには「養分と言ってごめんね」と謝っていました。","s":"QFoAFTlu-FI","t":6930,"n":"【収益化記念】マシュマロ読みつつ晩酌しよう！【圧倒的感謝】","d":"2023-10-05"},{"c":"ねぎ語録","q":"おすすめから来た人に言われて嬉しかった呼ばれ方は？","a":"バニガおじさん","w":["壺おじさん","ラッコおじさん","ネギおじさん"],"e":"おすすめから来てくれた人に「バニガおじさんですよね」と言われたそうです。","s":"mybUH-ouo4A","t":2520,"n":"【昼雑談】なにをするかは決めていないけど、それもまた人生なのかもね","d":"2024-05-01"},{"c":"ねぎ語録","q":"2026年12月の配信で名乗った、コメントから拝借した肩書きは？","a":"ダウナーインテリミステリアス癒し清楚","w":["アッパー体育会系元気お姉さん","ミステリアス天然ギャンブラー","清楚系お笑い芸人"],"e":"コメントから拝借した肩書きを名乗って、配信をスタートしました。","s":"Y0mUCsqTWrI","t":60,"n":"ダウナーインテリミステリアス癒し清楚成人女性による雑談配信","d":"2026-12-01"},{"c":"お絵描き・創作","q":"イラストレーターとして最初のお仕事は？","a":"個人VTuberさんの「歌ってみた」のイラスト","w":["企業の広告イラスト","ゲームのキャラクターデザイン","雑誌の表紙"],"e":"2021年2月、活動を始めた頃に頼まれたお仕事だったそうです。","s":"nSlK4tdbLy0","t":1080,"n":"【雑談】ラノベのイラストを担当したよ！2巻がでるよ！【イラストレーター/瑠川ねぎ】","d":"2025-08-19"},{"c":"お絵描き・創作","q":"オリキャラ・ルカちゃんの今のデザインは何代目？","a":"3代目","w":["初代","2代目","4代目"],"e":"初配信の自己紹介で、デザインの移り変わりを見せていました。","s":"min7djFcEb4","t":780,"n":"お試しはつはいしん（仮）","d":"2023-04-22"},{"c":"お絵描き・創作","q":"ルカちゃんの2代目が生まれたきっかけは？","a":"寅年の年賀イラスト","w":["立ち絵の練習","コミケのポスター","誕生日イラスト"],"e":"ちなみに初代は、2021年夏ごろの立ち絵の練習で生まれたそうです。","s":"min7djFcEb4","t":960,"n":"お試しはつはいしん（仮）","d":"2023-04-22"},{"c":"お絵描き・創作","q":"目のハイライトで「病んでいる感じ」を出すときは？","a":"下の方に入れる","w":["上の方に大きく入れる","星形にする","横長にする"],"e":"普段のハイライトは、中央の上の方に入れているそうです。","s":"WdBmZC7BZdY","t":3300,"n":"己の表情差分を考えよう #vtuber準備中","d":"2024-04-05"},{"c":"お絵描き・創作","q":"顔をこね続けてしまうので、イラストはどこから描き始める？","a":"顔以外から","w":["目から","輪郭から","前髪から"],"e":"初配信でも「顔はいつも最後の方に描く」と話していました。","s":"TBQROepR_G4","t":1170,"n":"絵を描く","d":"2023-08-17"},{"c":"お絵描き・創作","q":"イラストのTシャツを白にすると出る印象は？","a":"学生っぽさ","w":["大人っぽさ","高級感","夏らしさ"],"e":"黒にするとプライベート感が出る、という話でした。","s":"TBQROepR_G4","t":7470,"n":"絵を描く","d":"2023-08-17"},{"c":"お絵描き・創作","q":"2024年の冬コミで初めて挑戦したことは？","a":"オリジナルでの参加","w":["コスプレでの参加","企業ブースでの出展","サイン会"],"e":"いつもはVTuberのジャンルでの参加でした。","s":"BefncHHZIRo","t":780,"n":"【雑談】明日コミケです！雑談！雑談！雑談！宣伝！","d":"2024-12-29"},{"c":"お絵描き・創作","q":"初配信で告知した、自分のイラストが載る媒体は？","a":"雑誌","w":["テレビCM","ゲームのパッケージ","駅の広告"],"e":"発売に合わせてネットプリントもしたいと話していました。","s":"min7djFcEb4","t":3540,"n":"お試しはつはいしん（仮）","d":"2023-04-22"},{"c":"お絵描き・創作","q":"イラストを始めたとき、最初にお金をかけたものは？","a":"液タブ","w":["画集","絵の教室","デッサン人形"],"e":"同じ配信では、YouTube活動のために初めてデッサン人形を買った話も。","s":"NUfVMKSr738","t":1920,"n":"【雑談】どうしよう！配信とまらないんだけど！","d":"2024-07-21"},{"c":"お絵描き・創作","q":"絵が上手くなるために大事だと話していたのは？","a":"人に見せること","w":["毎日100枚描くこと","模写だけをすること","高い道具をそろえること"],"e":"YouTubeで初めてのお絵描き配信で、初めてもらった絵の質問（上手く描くコツ）に答えていました。","s":"TBQROepR_G4","t":3870,"n":"絵を描く","d":"2023-08-17"}];
+const CATS = ["配信の歩み","ゲーム","食べ物・お酒","好きなもの・作品","ねぎ語録","お絵描き・創作"];
+const RANKS = [
+  [1, "ネギネギ帝国 名誉国民", "全問正解。配信のすみずみまで見ている人です。"],
+  [0.8, "白ねぎ", "太く立派に育ちました。かなりの常連さん。"],
+  [0.6, "青ねぎ", "すくすく育っています。アーカイブを掘ればもっと伸びそう。"],
+  [0.3, "芽ねぎ", "芽が出ました。気になった問題は配信で確かめてみてください。"],
+  [0, "ねぎの種", "これからの成長に期待。まずは雑談配信から。"]
+];
+const PLOTS = 10;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = t => { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0"); };
+const yt = (id, t) => "https://www.youtube.com/watch?v=" + encodeURIComponent(id) + "&t=" + (t | 0) + "s";
+const day = d => { const [y, m, dd] = String(d).split("-"); return `${+y}年${+m}月${+dd}日`; };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const st = { cat: "", list: [], i: 0, picks: [], grow: -1, text: "" };
+let best = {};
+try { best = JSON.parse(localStorage.getItem("negi-quiz-best") || "{}") || {}; } catch (e) { best = {}; }
+
+const isOk = k => st.picks[k] !== undefined && st.picks[k] === st.list[k].q.a;
+// 10問ごとに1枚の畑。i 問目が入る畑の範囲と、各区画の状態（true=正解 / false=不正解 / undefined=未回答）
+function plot(i) {
+  const base = Math.floor(i / PLOTS) * PLOTS, size = Math.min(PLOTS, st.list.length - base), states = [];
+  for (let k = base; k < base + size; k++) states.push(st.picks[k] === undefined ? undefined : isOk(k));
+  return { size, states };
+}
+
+function field(size, states, cur) {
+  const W = 44, out = [`<rect class="soil" x="0" y="78" width="${PLOTS * W}" height="22" rx="10"/>`];
+  for (let i = 0; i < size; i++) {
+    const x = W / 2 + i * W, s = states[i];
+    if (i === cur) out.push(`<ellipse class="cur" cx="${x}" cy="80" rx="19" ry="9"/>`);
+    out.push(`<ellipse class="hole" cx="${x}" cy="80" rx="15" ry="5"/>`);
+    if (s === true) {
+      out.push(`<g class="${i === st.grow ? "grow" : ""}" style="transform-origin:${x}px 80px">`
+        + `<path class="lf" stroke="#4f9a45" d="M${x - 2} 50C${x - 4} 34 ${x - 9} 22 ${x - 15} 10"/>`
+        + `<path class="lf" stroke="#6cb85f" d="M${x} 50C${x} 32 ${x + 1} 19 ${x + 4} 5"/>`
+        + `<path class="lf" stroke="#3f8a37" d="M${x + 2} 50C${x + 5} 37 ${x + 10} 28 ${x + 16} 21"/>`
+        + `<rect class="stalk" x="${x - 5}" y="46" width="10" height="34" rx="5"/></g>`);
+    } else if (s === false) {
+      out.push(`<path class="wilt" d="M${x} 78C${x} 70 ${x - 1} 66 ${x - 6} 64"/><path class="wilt" d="M${x} 74C${x + 3} 70 ${x + 7} 70 ${x + 10} 72"/>`);
+    } else {
+      out.push(`<ellipse class="seed" cx="${x}" cy="75" rx="3.2" ry="2.2"/>`);
+    }
+  }
+  const ok = states.filter(v => v === true).length, done = states.filter(v => v !== undefined).length;
+  $("#field").innerHTML = `<svg viewBox="0 0 ${PLOTS * W} 100" role="img" aria-label="ねぎ畑：${done}問中${ok}問正解">${out.join("")}</svg>`;
+}
+
+// 出題中は日付を出さない（ほかの問題の答えのヒントになるため）。答え合わせでは日付も出す
+function srcLink(q, withDate) {
+  return `<a class="src" href="${yt(q.s, q.t)}"><span class="tm">${fmt(q.t)}〜</span><span class="ti">${esc(q.n)}</span><span class="dt">${withDate ? day(q.d) + "の" : ""}配信で確かめる</span></a>`;
+}
+
+function startView() {
+  st.grow = -1;
+  const count = c => Q.filter(q => !c || q.c === c).length;
+  const n = count(st.cat), b = best[st.cat || "すべて"];
+  $("#card").innerHTML = `<h2>ジャンルを選んで挑戦</h2><p class="sub">全${Q.length}問からランダムに出題します。</p>`
+    + `<div class="chips" role="group" aria-label="ジャンル">${["", ...CATS].map(c => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${st.cat === c}">${c ? esc(c) : "すべて"}<small>${count(c)}</small></button>`).join("")}</div>`
+    + `<div class="acts"><button type="button" class="btn" id="go">${Math.min(PLOTS, n)}問に挑戦する</button>`
+    + (n > PLOTS ? `<button type="button" class="btn sec" id="goall">全${n}問に挑戦</button>` : "") + `</div>`
+    + (b ? `<p class="best">「${esc(st.cat || "すべて")}」のベスト：${b.s} / ${b.n}問</p>` : "");
+  field(PLOTS, [], -1);
+}
+
+function start(all) {
+  const pool = shuffle(Q.filter(q => !st.cat || q.c === st.cat));
+  // 先出しの問題（p）を前へ。sort は安定なので、それぞれの中ではランダム順のまま
+  st.list = pool.slice(0, all ? pool.length : Math.min(PLOTS, pool.length))
+    .sort((x, y) => (y.p | 0) - (x.p | 0))
+    .map(q => ({ q, opts: shuffle([q.a, ...q.w]) }));
+  st.i = 0; st.picks = []; st.grow = -1;
+  showQ();
+}
+
+function showQ() {
+  const it = st.list[st.i], q = it.q, n = st.list.length, p = plot(st.i);
+  st.grow = -1;
+  $("#card").innerHTML = `<div class="qhead"><span><b>第${st.i + 1}問</b> / ${n}</span><span class="tag">${esc(q.c)}</span></div>`
+    + `<h2 id="qt" tabindex="-1">${esc(q.q)}</h2>`
+    + `<ol class="opts">${it.opts.map((o, k) => `<li><button type="button" class="opt" data-k="${k}"><span class="n">${k + 1}</span><span>${esc(o)}</span></button></li>`).join("")}</ol>`
+    + `<div id="fb"></div>`;
+  field(p.size, p.states, st.i % PLOTS);
+  if ($("#field").getBoundingClientRect().top < 0) $("#field").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("#qt").focus({ preventScroll: true });
+}
+
+function pick(k) {
+  const it = st.list[st.i];
+  if (st.picks[st.i] !== undefined) return;
+  const choice = it.opts[k], ok = choice === it.q.a;
+  st.picks[st.i] = choice;
+  st.grow = ok ? st.i % PLOTS : -1;
+  document.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (it.opts[j] === it.q.a) { b.classList.add("right"); b.insertAdjacentHTML("beforeend", `<span class="mark">正解</span>`); }
+    else if (j === k) { b.classList.add("wrong"); b.insertAdjacentHTML("beforeend", `<span class="mark">あなたの答え</span>`); }
+    else b.classList.add("dim");
+  });
+  const last = st.i === st.list.length - 1, p = plot(st.i);
+  $("#fb").innerHTML = `<div class="fb"><p class="res ${ok ? "ok" : "ng"}">${ok ? "正解！ねぎが育ちました" : "ざんねん…正解は「" + esc(it.q.a) + "」"}</p><p>${esc(it.q.e)}</p>${srcLink(it.q, false)}</div>`
+    + `<button type="button" class="btn next" id="next">${last ? "結果を見る" : "次の問題へ"}</button>`;
+  field(p.size, p.states, -1);
+  $("#next").focus({ preventScroll: true });
+  $("#fb").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function result() {
+  const n = st.list.length, score = st.list.filter((it, k) => isOk(k)).length, r = score / n;
+  const [, rank, msg] = RANKS.find(([th]) => r >= th);
+  const key = st.cat || "すべて", prev = best[key];
+  if (!prev || r > prev.s / prev.n || (r === prev.s / prev.n && n > prev.n)) {
+    best[key] = { s: score, n };
+    try { localStorage.setItem("negi-quiz-best", JSON.stringify(best)); } catch (e) {}
+  }
+  st.grow = -1;
+  const p = plot(n - 1);
+  field(p.size, p.states, -1);
+  $("#card").innerHTML = `<h2>結果（${esc(key)}）</h2>`
+    + `<div class="score"><span class="big">${score}<small> / ${n}</small></span><p class="rank">称号「${esc(rank)}」</p></div>`
+    + `<p class="msg">${esc(msg)}</p>`
+    + `<div class="acts"><button type="button" class="btn" id="again">もう一度挑戦</button><button type="button" class="btn sec" id="home">ジャンルを選び直す</button><button type="button" class="btn sec" id="copy">結果をコピー</button></div><div id="cpo"></div>`
+    + `<details class="rev" open><summary>答え合わせ</summary><ol>${st.list.map((it, k) => {
+        const ok = isOk(k);
+        return `<li><p class="q"><span class="ox ${ok ? "ok" : "ng"}">${ok ? "正解" : "不正解"}</span>${esc(it.q.q)}</p><p class="ans">正解：${esc(it.q.a)}${ok ? "" : "　／　あなた：" + esc(st.picks[k])}</p>${srcLink(it.q, true)}</li>`;
+      }).join("")}</ol></details>`;
+  st.text = `瑠川ねぎ 配信クイズ【${key}】${score}/${n}問正解！称号「${rank}」` + (location.hostname.endsWith("github.io") ? " " + location.href.split("#")[0] : "");
+  $("#field").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function copy() {
+  const done = () => { $("#cpo").innerHTML = `<p class="best">コピーしました。</p>`; };
+  const fallback = () => {
+    $("#cpo").innerHTML = `<p class="best">コピーできなかったので、下の文を選んでコピーしてください。</p><textarea class="copybox" readonly>${esc(st.text)}</textarea>`;
+    const t = $(".copybox"); t.focus(); t.select();
+  };
+  try { navigator.clipboard.writeText(st.text).then(done, fallback); } catch (e) { fallback(); }
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.cat !== undefined) { st.cat = b.dataset.cat; startView(); return; }
+  if (b.dataset.k !== undefined) { pick(+b.dataset.k); return; }
+  if (b.id === "go") start(false);
+  else if (b.id === "goall") start(true);
+  else if (b.id === "next") { st.i++; st.i >= st.list.length ? result() : showQ(); }
+  else if (b.id === "again") start(st.list.length > PLOTS);
+  else if (b.id === "home") { startView(); $("#field").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  else if (b.id === "copy") copy();
+});
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || !/^[1-4]$/.test(e.key)) return;
+  const b = document.querySelector(`.opt[data-k="${+e.key - 1}"]`);
+  if (b && !b.disabled) { e.preventDefault(); b.click(); }
+});
+
+startView();
+}
+</script>
+</body>
+</html>
